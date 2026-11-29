@@ -36,7 +36,6 @@
     </a>
     <div class="top-actions">
     <a class="ig-btn" href="https://www.instagram.com/auroracanada.app/" rel="me" aria-label="Instagram @auroracanada.app"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-    <a class="updates-btn" href="../fr/index.html#updates">Recevoir les nouvelles</a>
     <label class="lang">
       <span class="sr-only">Langue</span>
       <select aria-label="Langue" onchange="location.href=this.value + location.search">
@@ -86,7 +85,7 @@
     <p>Données : Environnement et Changement climatique Canada; NOAA Space Weather Prediction Center. Sans lien avec le gouvernement du Canada ni la NOAA, et sans leur approbation.</p>
     <p>Aucun témoin. Seulement un décompte anonyme des visites (Cloudflare Web Analytics). <a href="../fr/privacy.html">Politique de confidentialité</a></p>
   </footer>
-  <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.email');if(!b)return;var r=function(x){return x.split('').reverse().join('')};var a=r(b.dataset.u)+'@'+r(b.dataset.d);var k=document.createElement('a');k.href='mailto:'+a;k.textContent=a;b.replaceWith(k);k.focus();});</script>
+  <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.email');if(!b)return;var r=function(x){return x.split('').reverse().join('')};var a=r(b.dataset.u)+'@'+r(b.dataset.d);if(b.dataset.s){location.href='mailto:'+a+'?subject='+encodeURIComponent(b.dataset.s)+'&body='+encodeURIComponent(b.dataset.b||'');return}var k=document.createElement('a');k.href='mailto:'+a;k.textContent=a;b.replaceWith(k);k.focus();});</script>
   
   <script src="../brand.js" defer></script>
   <script>(function(){try{var q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem('ac.notrack','1');if(/[?&]notrack=0/.test(q))localStorage.removeItem('ac.notrack');if(localStorage.getItem('ac.notrack'))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon',"{\"token\":\"5538c8b899a94ded81f6aff270d10872\"}");document.body.appendChild(s)})();</script>

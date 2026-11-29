@@ -178,15 +178,12 @@ main a:not(.dest a), footer a { color: var(--accent); text-underline-offset: 3px
 .press-grid a { display: flex; flex-direction: column; gap: 6px; text-decoration: none; font-size: 13px; }
 .press-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: rgba(246, 237, 223, 0.06); border-radius: 10px; }
 
-/* Email sign-up: header button and the box in the hero (only built when SIGNUP_ACTION is set). */
+/* Email sign-up box near the bottom of the home page (only built when SIGNUP_ACTION is set; founder, 2026-11-29:
+   no header button, box moved down from the hero). */
 .top-actions { display: flex; align-items: center; gap: 10px; }
-.updates-btn {
-  display: inline-block; padding: 7px 16px; border-radius: 16px; background: var(--accent); color: #fff;
-  font: 600 13px var(--sans); text-decoration: none; white-space: nowrap;
-}
-.updates-btn:hover, .updates-btn:focus-visible { filter: brightness(1.08); }
+.signup-section { padding-bottom: 40px; }
 .signup {
-  margin: 28px auto 0; max-width: 380px; padding: 14px 14px 12px; text-align: center;
+  margin: 0 auto; max-width: 380px; padding: 14px 14px 12px; text-align: center;
   background: rgba(5, 10, 14, 0.35); border: 1px solid var(--line); border-radius: 14px;
   scroll-margin-top: 24px;
 }
@@ -211,7 +208,6 @@ main a:not(.dest a), footer a { color: var(--accent); text-underline-offset: 3px
   .signup-row { flex-direction: column; }
 }
 @media (max-width: 420px) {
-  .updates-btn { padding: 6px 12px; font-size: 12px; }
   .lang select { min-width: 0; padding: 6px 26px; }
   /* Long language names (French, Chinese) would push the button onto the logo: show only the globe. */
   body:not([data-lang="en"]) .lang select {
@@ -231,6 +227,13 @@ a.status.store:hover, a.status.store:focus-visible { filter: brightness(1.08); }
 .partners h3 { margin: 0; font-size: 18px; color: var(--text); }
 .partners p { margin: 2px 0 0; font-size: 14px; color: var(--text-dim); }
 .partners .place { color: var(--text-faint); font-size: 13px; }
+.who { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
+@media (min-width: 640px) { .who { grid-template-columns: 1fr 1fr; } }
+.who li { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; }
+.who h3 { margin: 0; font-size: 17px; color: var(--text); }
+.who p { margin: 4px 0 0; font-size: 14px; color: var(--text-dim); }
+button.email.button { margin-top: 6px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+button.email.button:hover, button.email.button:focus-visible { filter: brightness(1.08); }
 .join { padding-left: 20px; margin: 10px 0 0; color: var(--text-dim); }
 .join li { margin-top: 6px; }
 .partners-home { max-width: 640px; margin: 0 auto; padding: 8px var(--gutter) 24px; text-align: center; }
