@@ -324,3 +324,7 @@ body.widget .sw-stamp { margin-top: 6px; font-size: 11px; }
 .widget-head strong { font: 600 15px var(--serif); color: var(--text); }
 .widget-head a { color: var(--accent); font-size: 12px; white-space: nowrap; }
 .sw-range { display: block; font-size: 12px; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+/* Stay22 "Where to stay" (town pages): same bordered button as the partner/support buttons. */
+.stay-row { margin: 22px 0 0; }
+.stay-btn { display: inline-block; }
+.stay-note { margin-top: 6px; }
