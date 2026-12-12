@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://getauroracanada.ca/</loc></url>
+  <url><loc>https://getauroracanada.ca/space-weather.html</loc></url>
   <url><loc>https://getauroracanada.ca/yellowknife.html</loc></url>
   <url><loc>https://getauroracanada.ca/whitehorse.html</loc></url>
   <url><loc>https://getauroracanada.ca/churchill.html</loc></url>
@@ -9,6 +10,7 @@
   <url><loc>https://getauroracanada.ca/press.html</loc></url>
   <url><loc>https://getauroracanada.ca/partners.html</loc></url>
   <url><loc>https://getauroracanada.ca/fr/</loc></url>
+  <url><loc>https://getauroracanada.ca/fr/space-weather.html</loc></url>
   <url><loc>https://getauroracanada.ca/fr/yellowknife.html</loc></url>
   <url><loc>https://getauroracanada.ca/fr/whitehorse.html</loc></url>
   <url><loc>https://getauroracanada.ca/fr/churchill.html</loc></url>
@@ -17,6 +19,7 @@
   <url><loc>https://getauroracanada.ca/fr/press.html</loc></url>
   <url><loc>https://getauroracanada.ca/fr/partners.html</loc></url>
   <url><loc>https://getauroracanada.ca/zh-tw/</loc></url>
+  <url><loc>https://getauroracanada.ca/zh-tw/space-weather.html</loc></url>
   <url><loc>https://getauroracanada.ca/zh-tw/yellowknife.html</loc></url>
   <url><loc>https://getauroracanada.ca/zh-tw/whitehorse.html</loc></url>
   <url><loc>https://getauroracanada.ca/zh-tw/churchill.html</loc></url>
@@ -25,6 +28,7 @@
   <url><loc>https://getauroracanada.ca/zh-tw/press.html</loc></url>
   <url><loc>https://getauroracanada.ca/zh-tw/partners.html</loc></url>
   <url><loc>https://getauroracanada.ca/ja/</loc></url>
+  <url><loc>https://getauroracanada.ca/ja/space-weather.html</loc></url>
   <url><loc>https://getauroracanada.ca/ja/yellowknife.html</loc></url>
   <url><loc>https://getauroracanada.ca/ja/whitehorse.html</loc></url>
   <url><loc>https://getauroracanada.ca/ja/churchill.html</loc></url>
@@ -32,4 +36,22 @@
   <url><loc>https://getauroracanada.ca/ja/privacy.html</loc></url>
   <url><loc>https://getauroracanada.ca/ja/press.html</loc></url>
   <url><loc>https://getauroracanada.ca/ja/partners.html</loc></url>
+  <url><loc>https://getauroracanada.ca/ko/</loc></url>
+  <url><loc>https://getauroracanada.ca/ko/space-weather.html</loc></url>
+  <url><loc>https://getauroracanada.ca/ko/yellowknife.html</loc></url>
+  <url><loc>https://getauroracanada.ca/ko/whitehorse.html</loc></url>
+  <url><loc>https://getauroracanada.ca/ko/churchill.html</loc></url>
+  <url><loc>https://getauroracanada.ca/ko/inuvik.html</loc></url>
+  <url><loc>https://getauroracanada.ca/ko/privacy.html</loc></url>
+  <url><loc>https://getauroracanada.ca/ko/press.html</loc></url>
+  <url><loc>https://getauroracanada.ca/ko/partners.html</loc></url>
+  <url><loc>https://getauroracanada.ca/pt/</loc></url>
+  <url><loc>https://getauroracanada.ca/pt/space-weather.html</loc></url>
+  <url><loc>https://getauroracanada.ca/pt/yellowknife.html</loc></url>
+  <url><loc>https://getauroracanada.ca/pt/whitehorse.html</loc></url>
+  <url><loc>https://getauroracanada.ca/pt/churchill.html</loc></url>
+  <url><loc>https://getauroracanada.ca/pt/inuvik.html</loc></url>
+  <url><loc>https://getauroracanada.ca/pt/privacy.html</loc></url>
+  <url><loc>https://getauroracanada.ca/pt/press.html</loc></url>
+  <url><loc>https://getauroracanada.ca/pt/partners.html</loc></url>
 </urlset>
