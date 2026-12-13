@@ -15,6 +15,8 @@
   if (!T) return;
   var BASE = 'https://services.swpc.noaa.gov/';
   var LANG = document.documentElement.lang || 'en';
+  var chartHours = 3;
+  try { var sh = Number(localStorage.getItem('auroracanada.swHours')); if (sh === 6 || sh === 24) chartHours = sh; } catch (e) { /* private mode */ }
   var L1_KM = 1500000; // distance from Earth to the L1 point, where the solar wind is measured
 
   function get(path, kind) {
@@ -201,6 +203,7 @@
     if (hint) d.appendChild(el('span', 'sw-hint', hint));
     return d;
   }
+  var clipSeq = 0;
   /** Small line chart. `zero` draws the zero line (Bz), below which the field points south. */
   function spark(points, opts) {
     var w = 300, h = 90, pad = 0;
@@ -222,10 +225,33 @@
     var X = function (t) { return pad + ((t - t0) / Math.max(1, t1 - t0)) * (w - 2 * pad); };
     var Y = function (v) { return pad + (1 - (v - lo) / (hi - lo)) * (h - 2 * pad); };
     if (opts.zero) {
-      var z = document.createElementNS(ns, 'rect');
-      z.setAttribute('x', 0); z.setAttribute('y', Y(0)); z.setAttribute('width', w); z.setAttribute('height', h - Y(0));
-      z.setAttribute('class', 'sw-south');
-      svg.appendChild(z);
+      // Shade only where Bz is actually south, and more strongly below -5 nT, the level aurora chasers watch for
+      // (founder, 12 Dec 2026: the whole lower half was shaded even on a quiet, northward night).
+      var area = '';
+      points.forEach(function (p) {
+        if (p.v == null) return;
+        area += (area ? 'L' : 'M') + X(p.t.getTime()).toFixed(1) + ' ' + Y(p.v).toFixed(1);
+      });
+      var firstX = X(points[0].t.getTime()).toFixed(1), lastX = X(t1).toFixed(1);
+      area = 'M' + firstX + ' ' + Y(0).toFixed(1) + area.replace(/^M/, 'L') + 'L' + lastX + ' ' + Y(0).toFixed(1) + 'Z';
+      [[0, 'sw-south'], [-5, 'sw-south-strong']].forEach(function (b) {
+        var id = 'swclip' + (++clipSeq);
+        var cp = document.createElementNS(ns, 'clipPath');
+        cp.setAttribute('id', id);
+        var cr = document.createElementNS(ns, 'rect');
+        cr.setAttribute('x', 0); cr.setAttribute('y', Y(b[0])); cr.setAttribute('width', w); cr.setAttribute('height', Math.max(0, h - Y(b[0])));
+        cp.appendChild(cr);
+        svg.appendChild(cp);
+        var a = document.createElementNS(ns, 'path');
+        a.setAttribute('d', area);
+        a.setAttribute('class', b[1]);
+        a.setAttribute('clip-path', 'url(#' + id + ')');
+        svg.appendChild(a);
+      });
+      var sl = document.createElementNS(ns, 'line');
+      sl.setAttribute('x1', 0); sl.setAttribute('x2', w); sl.setAttribute('y1', Y(-5)); sl.setAttribute('y2', Y(-5));
+      sl.setAttribute('class', 'sw-strongline');
+      svg.appendChild(sl);
       var zl = document.createElementNS(ns, 'line');
       zl.setAttribute('x1', 0); zl.setAttribute('x2', w); zl.setAttribute('y1', Y(0)); zl.setAttribute('y2', Y(0));
       zl.setAttribute('class', 'sw-zero');
@@ -363,11 +389,6 @@
   function renderFull(box) {
     Promise.all([rtsw('rtsw_mag_1m.json'), rtsw('rtsw_wind_1m.json'), hemiPower(), kpNow(), alerts(), discussion()]).then(function (r) {
       var mag = r[0], wind = r[1], hp = r[2], kp = r[3], al = r[4], disc = r[5];
-      var since = Date.now() - 3 * 3600 * 1000;
-      var recent = function (rows) {
-        return (rows || []).filter(function (x) { var t = utc(x.time_tag); return t && t.getTime() >= since; }).reverse();
-      };
-      var mag3 = recent(mag), wind3 = recent(wind);
       var lastMag = mag && mag[0], lastWind = wind && wind[0];
       var bzNow = lastMag ? num(lastMag.bz_gsm) : null;
       var bt = lastMag ? num(lastMag.bt) : null;
@@ -384,6 +405,19 @@
       if (south >= 10) sub.push(fill(T.southFor, { m: south >= 180 ? '180+' : south }));
       box.appendChild(banner(lv, sub.join(' · ')));
 
+      var verdict = el('p', 'sw-verdict');
+      if (bzNow != null) {
+        var strongRun = 0;
+        for (var i = 0; i < mag.length; i++) { var b5 = num(mag[i].bz_gsm); if (b5 == null) continue; if (b5 <= -5) strongRun++; else break; }
+        var vt = strongRun >= 15 ? fill(T.vStrong, { m: strongRun >= 180 ? '180+' : strongRun })
+          : south >= 15 ? fill(T.vSouth, { m: south >= 180 ? '180+' : south })
+          : bzNow < 0 ? T.vDip : T.vNorth;
+        if (v != null && v >= 500) vt += ' ' + T.vFast;
+        verdict.textContent = vt;
+        verdict.className = 'sw-verdict' + (strongRun >= 15 ? ' is-strong' : south >= 15 ? ' is-south' : '');
+        box.appendChild(verdict);
+      }
+
       var flags = el('p', 'sw-flags');
       if (disc && disc.cme) flags.appendChild(el('span', 'sw-flag', T.flagCme));
       if (disc && disc.chhss) flags.appendChild(el('span', 'sw-flag', T.flagCh));
@@ -398,15 +432,47 @@
       g.appendChild(tile('Kp', kp && kp.kp != null ? fmt(kp.kp, 1) : '–', '', T.kpHint));
       box.appendChild(g);
 
+      // 3 h / 6 h / 24 h (founder, 12 Dec 2026): a 3-hour window can hide the build-up to an event.
+      var rangeBar = el('div', 'sw-range-bar');
+      rangeBar.appendChild(el('span', null, T.range));
       var charts = el('div', 'sw-charts');
-      if (mag3.length > 1) charts.appendChild(chart('Bz', T.chartBz, mag3.map(function (x) { return { t: utc(x.time_tag), v: num(x.bz_gsm) }; }), { zero: true, unit: 'nT', digits: 1 }));
-      if (wind3.length > 1) charts.appendChild(chart(T.speed, T.chart3h, wind3.map(function (x) { return { t: utc(x.time_tag), v: num(x.proton_speed) }; }), { min: 300, max: 600, unit: 'km/s' }));
-      if (wind3.length > 1) charts.appendChild(chart(T.density, T.chart3h, wind3.map(function (x) { return { t: utc(x.time_tag), v: num(x.proton_density) }; }), { min: 0, max: 10, unit: 'p/cm³', digits: 1 }));
-      if (hp && hp.length > 1) charts.appendChild(chart(T.hp, T.chartToday, hp.map(function (x) { return { t: x.t, v: x.gw }; }), { min: 0, max: 50, unit: 'GW' }));
+      var drawCharts = function () {
+        var since = Date.now() - chartHours * 3600 * 1000;
+        var recent = function (rows) {
+          return (rows || []).filter(function (x) { var t = utc(x.time_tag); return t && t.getTime() >= since; }).reverse();
+        };
+        var magN = recent(mag), windN = recent(wind), note = fill(T.chartLast, { h: chartHours });
+        charts.textContent = '';
+        if (magN.length > 1) charts.appendChild(chart('Bz', note + ', ' + T.bzKey, magN.map(function (x) { return { t: utc(x.time_tag), v: num(x.bz_gsm) }; }), { zero: true, unit: 'nT', digits: 1 }));
+        if (windN.length > 1) charts.appendChild(chart(T.speed, note, windN.map(function (x) { return { t: utc(x.time_tag), v: num(x.proton_speed) }; }), { min: 300, max: 600, unit: 'km/s' }));
+        if (windN.length > 1) charts.appendChild(chart(T.density, note, windN.map(function (x) { return { t: utc(x.time_tag), v: num(x.proton_density) }; }), { min: 0, max: 10, unit: 'p/cm³', digits: 1 }));
+        if (hp && hp.length > 1) charts.appendChild(chart(T.hp, T.chartToday, hp.map(function (x) { return { t: x.t, v: x.gw }; }), { min: 0, max: 50, unit: 'GW' }));
+        rangeBar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.h) === chartHours)); });
+      };
+      [3, 6, 24].forEach(function (hh) {
+        var b = el('button', 'sw-range-btn', hh + ' h');
+        b.type = 'button';
+        b.dataset.h = hh;
+        b.addEventListener('click', function () {
+          chartHours = hh;
+          try { localStorage.setItem('auroracanada.swHours', String(hh)); } catch (e) { /* private mode */ }
+          drawCharts();
+        });
+        rangeBar.appendChild(b);
+      });
+      if (mag && mag.length > 1) box.appendChild(rangeBar);
+      drawCharts();
       if (charts.childNodes.length) box.appendChild(charts);
 
       var newest = lastMag ? utc(lastMag.time_tag) : null;
       stamp(box, newest, newest && Date.now() - newest.getTime() > STALE_MS);
+      var cams = el('p', 'sw-cams');
+      var ca = el('a', null, T.cams + ' ↗');
+      ca.href = 'https://aurorax.space/realtimeViewer';
+      ca.target = '_blank';
+      ca.rel = 'noopener';
+      cams.appendChild(ca);
+      box.appendChild(cams);
 
       var a = el('section', 'sw-block');
       a.appendChild(el('h3', null, T.alertsH));
