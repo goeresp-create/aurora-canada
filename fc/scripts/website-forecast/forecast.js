@@ -644,3 +644,17 @@ function snapshot(root) {
 }
 document.querySelectorAll('[data-fc="board"]').forEach(board);
 document.querySelectorAll('[data-fc="snapshot"]').forEach(snapshot);
+document.querySelectorAll('[data-fc="place"]').forEach((root) => {
+    let p;
+    try {
+        p = JSON.parse(root.dataset.place ?? '');
+    }
+    catch {
+        return;
+    }
+    const det = h('div', 'fc-detail');
+    const cards = h('div', 'fc-cards fc-cards-one');
+    cards.append(card(p, () => undefined));
+    root.replaceChildren(cards, det);
+    detail(det, { ...p, page: undefined });
+});

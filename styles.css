@@ -587,3 +587,17 @@ section.dest-list { margin-top: 28px; }
 .dest-trip a:hover { border-color: var(--accent); color: var(--text) !important; }
 .dest-hero { display: grid; gap: 22px; }
 @media (min-width: 960px) { .dest-hero { grid-template-columns: 1.2fr 1fr; align-items: center; } }
+
+/* One town's live forecast (destination and city pages). */
+.fc-place { margin-top: 8px; }
+.fc-place > h2 { margin-bottom: 14px; }
+.fc-cards.fc-cards-one { grid-template-columns: minmax(0, 460px); margin-bottom: 16px; }
+.fc-cards-one .fc-more { display: none; }
+.fc-cards-one .fc-card { cursor: default; }
+/* City forecast pages (SEO, 13 Dec 2026). */
+@media (min-width: 640px) { .dest-head.no-art { grid-template-columns: 1fr; } }
+.dest-page .fc-place { max-width: 1180px; margin: 28px auto 0; padding: 0 20px; }
+.city-links { margin-top: 32px; }
+.city-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.city-list a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: 15px; }
+.city-list a:hover { border-color: var(--accent); }
