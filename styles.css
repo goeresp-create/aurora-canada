@@ -428,7 +428,7 @@ section.fc-panel + section.fc-panel { margin-top: 0; }
 .fc-bar-col { position: relative; width: 100%; height: 130px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: 8px; background: rgba(246, 237, 223, 0.05); }
 .fc-bar-fill { width: 70%; height: max(3px, calc(var(--v) * 100%)); border-radius: 6px 6px 3px 3px; background: var(--c); }
 .fc-bar-n { margin-bottom: 4px; font: 700 15px var(--sans); color: var(--text); }
-.fc-bar-t { margin-top: 4px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.fc-bar-t { font-weight: 600; color: var(--text); white-space: nowrap; }
 .fc-bar-sky, .fc-bar-kp { color: var(--text-faint); white-space: nowrap; }
 .fc-bar-moon { color: var(--text-faint); }
 .fc-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; font-size: 12px; color: var(--text-faint); }
@@ -526,14 +526,14 @@ section.dest-list { margin-top: 28px; }
 .fc-rows .fc-scroll { flex: 1; min-width: 0; }
 .fc-rowlabels { flex: none; width: 84px; display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--text-faint); text-align: right; }
 .fc-rowlabels span { display: flex; align-items: center; justify-content: flex-end; line-height: 1.15; }
-.fc-rowlabels .rl-score { height: 130px; align-items: flex-start; padding-top: 6px; }
-.fc-rowlabels .rl-t { height: 22px; }
-.fc-rowlabels .rl-mini { height: 52px; }
+.fc-rowlabels .rl-score { height: 130px; }
+.fc-rowlabels .rl-t { height: 18px; }
+.fc-rowlabels .rl-mini { height: 63px; }
 .fc-rowlabels .rl-moon { height: 18px; }
 .fc-bar-t { height: 18px; }
-.fc-mini { position: relative; width: 100%; height: 52px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: 6px; background: rgba(246, 237, 223, 0.04); }
+.fc-mini { position: relative; width: 100%; height: 44px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; border-radius: 6px; background: rgba(246, 237, 223, 0.04); }
 .fc-mini-fill { width: 70%; border-radius: 4px 4px 2px 2px; }
-.fc-mini-n { position: absolute; top: 3px; font-size: 11px; color: var(--text); font-weight: 600; }
+.fc-mini-n { height: 16px; font-size: 12px; color: var(--text); font-weight: 600; white-space: nowrap; }
 .fc-cloud .fc-mini-fill { background: rgba(170, 186, 204, 0.55); }
 .fc-kp .fc-mini-fill { background: rgba(96, 220, 150, 0.65); }
 .fc-bar-moon { height: 18px; }

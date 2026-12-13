@@ -198,7 +198,7 @@ function hourTable(r) {
         const col = h('div', 'fc-bar-col');
         col.append(h('span', 'fc-bar-n', s ?? '–'), h('span', 'fc-bar-fill'));
         const kp = bin ? Math.round(bin.kp * 10) / 10 : undefined;
-        li.append(col, h('span', 'fc-bar-t', fmtHour(x.at, tz)), mini('fc-cloud', pct === undefined ? 0 : pct / 100, pct !== undefined ? `${pct}%` : '–', skyWord(pct)), mini('fc-kp', kp === undefined ? 0 : kp / 9, kp !== undefined ? String(Math.round(kp)) : '–'), h('span', `fc-bar-moon moon-${x.moonlight}`, x.moonlight === 'bright' ? '◐' : x.moonlight === 'some' ? '◔' : '○'));
+        li.append(h('span', 'fc-bar-t', fmtHour(x.at, tz)), col, ...mini('fc-cloud', pct === undefined ? 0 : pct / 100, pct !== undefined ? `${pct}%` : '–', skyWord(pct)), ...mini('fc-kp', kp === undefined ? 0 : kp / 9, kp !== undefined ? `Kp ${Math.round(kp)}` : '–'), h('span', `fc-bar-moon moon-${x.moonlight}`, x.moonlight === 'bright' ? '◐' : x.moonlight === 'some' ? '◔' : '○'));
         chart.append(li);
     }
     const scroller = h('div', 'fc-scroll');
@@ -206,7 +206,7 @@ function hourTable(r) {
     const rows = h('div', 'fc-rows');
     const names = h('div', 'fc-rowlabels');
     names.setAttribute('aria-hidden', 'true');
-    names.append(h('span', 'rl-score', lbl('rowScore')), h('span', 'rl-t'), h('span', 'rl-mini', lbl('rowCloud')), h('span', 'rl-mini', lbl('rowKp')), h('span', 'rl-moon', lbl('rowMoon')));
+    names.append(h('span', 'rl-t'), h('span', 'rl-score', lbl('rowScore')), h('span', 'rl-mini', lbl('rowCloud')), h('span', 'rl-mini', lbl('rowKp')), h('span', 'rl-moon', lbl('rowMoon')));
     rows.append(names, scroller);
     wrap.append(rows);
     sideScroll(scroller, wrap);
@@ -221,8 +221,8 @@ function mini(cls, frac, text, title) {
         m.title = title;
     const f = h('span', 'fc-mini-fill');
     f.style.height = `${Math.max(4, Math.min(1, frac) * 100)}%`;
-    m.append(h('span', 'fc-mini-n', text), f);
-    return m;
+    m.append(f);
+    return [m, h('span', `fc-mini-n ${cls}-n`, text)];
 }
 function sideScroll(el, wrap) {
     const hint = h('p', 'fc-scroll-hint', lbl('scrollHint'));
