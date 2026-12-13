@@ -387,7 +387,18 @@ function board(root) {
     if (saved.length)
         tools.after(h('p', 'fc-saved-note', lbl('savedNote')));
     const wanted = new URL(location.href).searchParams.get('place');
-    pick([...places, ...saved].find((p) => p.id === wanted) ?? places[0], false);
+    const known = [...places, ...saved].find((p) => p.id === wanted);
+    pick(known ?? places[0], false);
+    if (!known && wanted?.startsWith('t-')) {
+        void towns().then((list) => {
+            const tw = list.find((t) => townPlace(t).id === wanted);
+            if (!tw)
+                return;
+            const p = townPlace(tw);
+            addCard(p, true);
+            pick(p, false);
+        });
+    }
     let seq = 0;
     const choose = (tw) => {
         const p = townPlace(tw);
