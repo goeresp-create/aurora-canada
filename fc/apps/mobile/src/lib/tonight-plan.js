@@ -58,3 +58,16 @@ export function tonightPlan(r, nowScore, now = Date.now()) {
 export function categoryForScore(score) {
     return score >= 7 ? 'excellent' : score >= 4 ? 'good' : score >= 2 ? 'fair' : 'poor';
 }
+export function tonightNight(r, now = Date.now()) {
+    if (!r)
+        return undefined;
+    const hrs = r.hours.filter((x) => isDark(x.darkness) && Date.parse(x.at) + HOUR > now);
+    if (!hrs.length)
+        return undefined;
+    const scores = hrs.map((x) => hourOutlook(r, x)).filter((v) => v !== undefined);
+    const clouds = hrs.flatMap((x) => (x.cloud ? [x.cloud.pct] : []));
+    return {
+        ...(scores.length ? { score: Math.max(...scores) } : {}),
+        ...(clouds.length ? { cloud: Math.round(clouds.reduce((a, b) => a + b, 0) / clouds.length) } : {}),
+    };
+}

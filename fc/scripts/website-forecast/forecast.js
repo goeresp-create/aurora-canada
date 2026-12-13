@@ -1,5 +1,6 @@
 import { buildNights, buildTonight, distanceKm, fetchKpForecast, fetchKpOutlook, OVATION_URL, ovationRibbons, parseOvation, } from '@northlight/forecast-core';
 import { auroraWord, categoryForScore, cloudWord, hourOutlook, hourReason, nightOutlook, nowExplanation, scoreColor, scoreFor, scoreRatingKey, skyWord, tonightPlan, viewingHeadline, } from '@/lib/copy';
+import { tonightNight } from '@/lib/tonight-plan';
 import { fmtHour, fmtTime } from '@/lib/format';
 import { language, locale, t } from '@/i18n';
 const W = window;
@@ -267,22 +268,8 @@ function sideScroll(el, wrap) {
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
 }
-function tonightRow(r) {
-    if (!r)
-        return undefined;
-    const now = Date.now();
-    const hrs = r.hours.filter((x) => isDark(x.darkness) && Date.parse(x.at) + 3600000 > now);
-    if (!hrs.length)
-        return undefined;
-    const scores = hrs.map((x) => hourOutlook(r, x)).filter((v) => v !== undefined);
-    const clouds = hrs.flatMap((x) => (x.cloud ? [x.cloud.pct] : []));
-    return {
-        ...(scores.length ? { score: Math.max(...scores) } : {}),
-        ...(clouds.length ? { cloud: Math.round(clouds.reduce((a, b) => a + b, 0) / clouds.length) } : {}),
-    };
-}
 function nightsTable(p, list, r) {
-    const first = tonightRow(r);
+    const first = tonightNight(r);
     const table = h('table', 'fc-nights');
     const head = h('thead');
     const hr = h('tr');
