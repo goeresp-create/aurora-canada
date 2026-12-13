@@ -267,7 +267,22 @@ function sideScroll(el, wrap) {
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
 }
-function nightsTable(p, list) {
+function tonightRow(r) {
+    if (!r)
+        return undefined;
+    const now = Date.now();
+    const hrs = r.hours.filter((x) => isDark(x.darkness) && Date.parse(x.at) + 3600000 > now);
+    if (!hrs.length)
+        return undefined;
+    const scores = hrs.map((x) => hourOutlook(r, x)).filter((v) => v !== undefined);
+    const clouds = hrs.flatMap((x) => (x.cloud ? [x.cloud.pct] : []));
+    return {
+        ...(scores.length ? { score: Math.max(...scores) } : {}),
+        ...(clouds.length ? { cloud: Math.round(clouds.reduce((a, b) => a + b, 0) / clouds.length) } : {}),
+    };
+}
+function nightsTable(p, list, r) {
+    const first = tonightRow(r);
     const table = h('table', 'fc-nights');
     const head = h('thead');
     const hr = h('tr');
@@ -275,10 +290,12 @@ function nightsTable(p, list) {
         hr.append(h('th', '', lbl(`col.${k}`)));
     head.append(hr);
     const body = h('tbody');
-    for (const n of list) {
-        const s = nightOutlook(n, p);
+    list.forEach((n, i) => {
+        const t0 = i === 0 ? first : undefined;
+        const s = t0?.score ?? nightOutlook(n, p);
+        const cloudPct = t0?.cloud ?? n.cloud?.pct;
         const tr = h('tr');
-        const th = h('th', '', dayLabel(n.date));
+        const th = h('th', '', dayLabel(n.date) + (t0 ? ' †' : ''));
         th.scope = 'row';
         const sc = h('td', 'fc-n-score');
         const bar = h('span', 'fc-n-bar');
@@ -286,12 +303,12 @@ function nightsTable(p, list) {
         bar.style.setProperty('--c', scoreColor(s));
         sc.append(h('strong', '', s ?? '–'), bar, h('span', 'fc-n-word', s !== undefined ? t(scoreRatingKey(s)) : ''));
         const kp = n.kp ? `${Math.round(n.kp.max)}${n.kp.source === 'outlook' ? '*' : ''}` : '–';
-        tr.append(th, sc, h('td', '', n.cloud ? `${n.cloud.pct}%` : '–'), h('td', n.kp?.source === 'outlook' ? 'fc-dim' : '', kp), h('td', '', lbl('hoursN', { n: String(n.darkHours).replace('.', language() === 'fr' || language() === 'pt-BR' ? ',' : '.') })), h('td', '', `${Math.round(n.moonIllumination * 100)}%`));
+        tr.append(th, sc, h('td', '', cloudPct !== undefined ? `${cloudPct}%` : '–'), h('td', n.kp?.source === 'outlook' ? 'fc-dim' : '', kp), h('td', '', lbl('hoursN', { n: String(n.darkHours).replace('.', language() === 'fr' || language() === 'pt-BR' ? ',' : '.') })), h('td', '', `${Math.round(n.moonIllumination * 100)}%`));
         body.append(tr);
-    }
+    });
     table.append(head, body);
     const wrap = h('div', 'fc-nights-wrap');
-    wrap.append(table, h('p', 'fc-note', lbl('nightsNote')));
+    wrap.append(table, ...(first ? [h('p', 'fc-note', lbl('tonightNote'))] : []), h('p', 'fc-note', lbl('nightsNote')));
     return wrap;
 }
 function detail(target, p) {
@@ -312,7 +329,7 @@ function detail(target, p) {
     grid.append(left, auroraMap(p), right);
     target.append(head, grid);
     tonight(p).then((r) => left.replaceChildren(h('h3', '', lbl('hoursH')), hourTable(r)), () => left.replaceChildren(h('h3', '', lbl('hoursH')), h('p', 'fc-error', lbl('failed'))));
-    nights(p).then((list) => right.replaceChildren(h('h3', '', lbl('nightsH')), nightsTable(p, list)), () => right.replaceChildren(h('h3', '', lbl('nightsH')), h('p', 'fc-error', lbl('failed'))));
+    Promise.all([nights(p), tonight(p).catch(() => undefined)]).then(([list, r]) => right.replaceChildren(h('h3', '', lbl('nightsH')), nightsTable(p, list, r)), () => right.replaceChildren(h('h3', '', lbl('nightsH')), h('p', 'fc-error', lbl('failed'))));
 }
 function board(root) {
     const cards = h('div', 'fc-cards');
