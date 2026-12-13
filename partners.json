@@ -1,4 +1,21 @@
 {
- "updated": "2026-12-12",
- "partners": []
+ "updated": "2026-12-13",
+ "partners": [
+  {
+   "id": "oktours",
+   "kind": "tours",
+   "name": "OK Tour",
+   "place": "Yellowknife · Whitehorse",
+   "destinations": [
+    "yellowknife",
+    "whitehorse"
+   ],
+   "blurb": {
+    "en": "Aurora packages in Yellowknife and Whitehorse: guided aurora hunting, cottage viewing, hotel and airport transfers.",
+    "ko": "옐로나이프·화이트호스 오로라 패키지: 오로라 헌팅, 전용 코티지 뷰잉, 호텔 숙박, 공항 픽업·샌딩."
+   },
+   "logo": "https://getauroracanada.ca/assets/partners/oktour.png",
+   "link": "https://getauroracanada.ca/go/oktours.html"
+  }
+ ]
 }

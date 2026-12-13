@@ -55,6 +55,13 @@
       return x.toFixed(digits);
     }
   }
+  function hourLabel(d) {
+    try {
+      return d.toLocaleTimeString(LANG, { hour: 'numeric' });
+    } catch (e) {
+      return d.toISOString().slice(11, 13) + ':00 UTC';
+    }
+  }
   function clock(d) {
     try {
       return d.toLocaleTimeString(LANG, { hour: '2-digit', minute: '2-digit' });
@@ -196,7 +203,7 @@
   }
   /** Small line chart. `zero` draws the zero line (Bz), below which the field points south. */
   function spark(points, opts) {
-    var w = 300, h = 64, pad = 3;
+    var w = 300, h = 90, pad = 0;
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
@@ -209,6 +216,9 @@
     if (opts.zero) { var m = Math.max(10, Math.abs(lo), Math.abs(hi)); lo = -m; hi = m; }
     else { lo = Math.min(lo, opts.min != null ? opts.min : lo); hi = Math.max(hi, opts.max != null ? opts.max : hi); }
     if (hi === lo) hi = lo + 1;
+    var yt = niceTicks(lo, hi);
+    lo = Math.min(lo, yt[0]); hi = Math.max(hi, yt[yt.length - 1]);
+    opts._lo = lo; opts._hi = hi; opts._yt = yt;
     var X = function (t) { return pad + ((t - t0) / Math.max(1, t1 - t0)) * (w - 2 * pad); };
     var Y = function (v) { return pad + (1 - (v - lo) / (hi - lo)) * (h - 2 * pad); };
     if (opts.zero) {
@@ -226,11 +236,67 @@
       if (p.v == null) return;
       d += (d ? 'L' : 'M') + X(p.t.getTime()).toFixed(1) + ' ' + Y(p.v).toFixed(1);
     });
+    yt.forEach(function (v) {
+      var gl = document.createElementNS(ns, 'line');
+      gl.setAttribute('x1', 0); gl.setAttribute('x2', w); gl.setAttribute('y1', Y(v)); gl.setAttribute('y2', Y(v));
+      gl.setAttribute('class', 'sw-grid');
+      svg.appendChild(gl);
+    });
+    ticks(t0, t1).forEach(function (t) {
+      var g = document.createElementNS(ns, 'line');
+      g.setAttribute('x1', X(t)); g.setAttribute('x2', X(t)); g.setAttribute('y1', 0); g.setAttribute('y2', h);
+      g.setAttribute('class', 'sw-grid');
+      svg.appendChild(g);
+    });
     var path = document.createElementNS(ns, 'path');
     path.setAttribute('d', d);
     path.setAttribute('class', 'sw-line');
     svg.appendChild(path);
     return svg;
+  }
+  /**
+   * Time scale under each chart (founder, 12 Dec 2026: "some time scale on the bottom is important"): whole hours in
+   * the visitor's own time zone, every hour for the 3-hour charts and every 3 or 6 hours for longer ones.
+   */
+  function ticks(t0, t1) {
+    var M = 60000, span = t1 - t0;
+    // Smallest step that gives at most 5 labels: 15 min, 30 min, 1 h, 2 h, 3 h, 6 h.
+    var steps = [15, 30, 60, 120, 180, 360], step = 360;
+    for (var i = 0; i < steps.length; i++) if (span / (steps[i] * M) <= 5) { step = steps[i]; break; }
+    var d = new Date(t0);
+    d.setSeconds(0, 0);
+    d.setMinutes(Math.ceil(d.getMinutes() / 15) * 15);
+    var out = [];
+    for (var t = d.getTime(); t <= t1; t += 15 * M) {
+      var x = new Date(t), mins = x.getHours() * 60 + x.getMinutes();
+      if (mins % step === 0) out.push(t);
+    }
+    return out;
+  }
+  /** 3–5 round values covering lo..hi, for the vertical scale. */
+  function niceTicks(lo, hi) {
+    var span = hi - lo, raw = span / 3, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var step = [1, 2, 2.5, 5, 10].map(function (m) { return m * mag; }).filter(function (s) { return span / s <= 4; })[0] || 10 * mag;
+    var out = [];
+    for (var v = Math.floor(lo / step) * step; v <= hi + step * 0.001; v += step) out.push(Math.round(v * 1000) / 1000);
+    if (out[out.length - 1] < hi) out.push(out[out.length - 1] + step);
+    return out;
+  }
+  function axis(points) {
+    var row = el('div', 'sw-axis');
+    var pts = points.filter(function (p) { return p.v != null; });
+    if (pts.length < 2) return row;
+    var t0 = points[0].t.getTime(), t1 = points[points.length - 1].t.getTime(), pad = 0;
+    ticks(t0, t1).forEach(function (t) {
+      var x = pad + ((t - t0) / Math.max(1, t1 - t0)) * (1 - 2 * pad);
+      var dt = new Date(t);
+      var s = el('span', null, dt.getMinutes() ? dt.toLocaleTimeString(LANG, { hour: 'numeric', minute: '2-digit' }) : hourLabel(dt));
+      s.style.left = (x * 100).toFixed(2) + '%';
+      if (x > 0.9) s.className = 'end';
+      else if (x < 0.1) s.className = 'start';
+      row.appendChild(s);
+    });
+    return row;
   }
   function chart(title, note, points, opts) {
     var f = el('figure', 'sw-chart');
@@ -243,7 +309,20 @@
       c.appendChild(el('span', 'sw-range', fmt(lo, d) + ' ' + (T.to || '–') + ' ' + fmt(hi, d) + (opts.unit ? ' ' + opts.unit : '')));
     }
     f.appendChild(c);
-    f.appendChild(spark(points, opts));
+    var plot = el('div', 'sw-plot');
+    var svg = spark(points, opts);
+    var ya = el('div', 'sw-yaxis');
+    (opts._yt || []).forEach(function (v) {
+      var s = el('span', null, fmt(v, Math.abs(v) < 10 && v % 1 ? 1 : 0));
+      s.style.top = ((1 - (v - opts._lo) / (opts._hi - opts._lo)) * 100).toFixed(1) + '%';
+      ya.appendChild(s);
+    });
+    if (opts.unit) ya.appendChild(el('span', 'sw-yunit', opts.unit));
+    plot.appendChild(ya);
+    plot.appendChild(svg);
+    f.appendChild(plot);
+    var ax = axis(points);
+    f.appendChild(ax);
     return f;
   }
   function banner(lv, extra) {
