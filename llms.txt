@@ -1,0 +1,49 @@
+# Aurora Canada
+
+> Northern lights forecasts for Canada. Aurora Canada is an iPhone app and website that gives one plain answer for
+> tonight's sky: is it worth going outside to see the aurora? It combines NOAA aurora activity with Environment and
+> Climate Change Canada cloud forecasts, darkness and moonlight for your location, and says the reason in a few words.
+> It never gives a made-up percentage: the aurora can't be timed precisely. No account is needed. Made in Canada.
+> Languages: English, French, Traditional Chinese, Japanese, Korean, Portuguese.
+
+## Forecast and live data
+- [Tonight's aurora forecast for Canada](https://getauroracanada.ca/forecast.html): viewing score, cloud cover hour by hour, aurora map
+- [Live space weather](https://getauroracanada.ca/space-weather.html): Kp, solar wind speed and Bz from NOAA, explained
+
+## Aurora destinations
+- [Northern lights in Yellowknife](https://getauroracanada.ca/yellowknife.html): live conditions, dark season, where to watch
+- [Northern lights in Whitehorse](https://getauroracanada.ca/whitehorse.html): live conditions, dark season, where to watch
+- [Northern lights in Churchill](https://getauroracanada.ca/churchill.html): live conditions, dark season, where to watch
+- [Northern lights in Inuvik](https://getauroracanada.ca/inuvik.html): live conditions, dark season, where to watch
+
+## Northern lights by city
+- [Northern lights forecast for Banff, Alberta](https://getauroracanada.ca/northern-lights-banff.html): about Kp 5 needed
+- [Northern lights forecast for Canmore, Alberta](https://getauroracanada.ca/northern-lights-canmore.html): about Kp 5 needed
+- [Northern lights forecast for Jasper, Alberta](https://getauroracanada.ca/northern-lights-jasper.html): about Kp 4 needed
+- [Northern lights forecast for Calgary, Alberta](https://getauroracanada.ca/northern-lights-calgary.html): about Kp 5 needed
+- [Northern lights forecast for Edmonton, Alberta](https://getauroracanada.ca/northern-lights-edmonton.html): about Kp 4 needed
+- [Northern lights forecast for Saskatoon, Saskatchewan](https://getauroracanada.ca/northern-lights-saskatoon.html): about Kp 4 needed
+- [Northern lights forecast for Regina, Saskatchewan](https://getauroracanada.ca/northern-lights-regina.html): about Kp 5 needed
+- [Northern lights forecast for Winnipeg, Manitoba](https://getauroracanada.ca/northern-lights-winnipeg.html): about Kp 5 needed
+- [Northern lights forecast for Fort McMurray, Alberta](https://getauroracanada.ca/northern-lights-fort-mcmurray.html): about Kp 2 needed
+- [Northern lights forecast for Prince George, British Columbia](https://getauroracanada.ca/northern-lights-prince-george.html): about Kp 4 needed
+- [Northern lights forecast for Dawson City, Yukon](https://getauroracanada.ca/northern-lights-dawson-city.html): about Kp 1 needed
+- [Northern lights forecast for Iqaluit, Nunavut](https://getauroracanada.ca/northern-lights-iqaluit.html): about Kp 1 needed
+- [Northern lights forecast for Thunder Bay, Ontario](https://getauroracanada.ca/northern-lights-thunder-bay.html): about Kp 5 needed
+- [Northern lights forecast for Ottawa, Ontario](https://getauroracanada.ca/northern-lights-ottawa.html): about Kp 6 needed
+- [Northern lights forecast for Toronto, Ontario](https://getauroracanada.ca/northern-lights-toronto.html): about Kp 7 needed
+- [Northern lights forecast for Montreal, Quebec](https://getauroracanada.ca/northern-lights-montreal.html): about Kp 6 needed
+- [Northern lights forecast for Vancouver, British Columbia](https://getauroracanada.ca/northern-lights-vancouver.html): about Kp 6 needed
+
+## Guides
+- [Best time to see the northern lights in Canada](https://getauroracanada.ca/best-time-to-see-northern-lights-canada.html): When to see the northern lights in Canada: the best months, the best time of night, the moon, clouds and the solar cycle, with the dark season for Yellowknife, Whitehorse, Churchill and Inuvik.
+- [What Kp do you need to see the northern lights?](https://getauroracanada.ca/aurora-kp-index-guide.html): What the Kp index means, what Kp you need to see the northern lights in Canadian cities from Yellowknife to Toronto, and why Bz and clouds matter as much as Kp.
+- [How to photograph the northern lights with your phone](https://getauroracanada.ca/photograph-northern-lights-phone.html): Simple steps to photograph the northern lights with an iPhone or Android phone: night mode settings, keeping the phone steady, focus, exposure time and dealing with the cold.
+- [How to choose a northern lights app for Canada](https://getauroracanada.ca/choosing-a-northern-lights-app.html): What to look for in an aurora forecast app in Canada: local cloud forecasts, darkness and moonlight, honest scores instead of percentages, useful alerts, privacy and the Kp limits every app shares.
+
+## About
+- [App Store](https://apps.apple.com/app/id6839020976)
+- [Press kit](https://getauroracanada.ca/press.html)
+- [Partners and embeddable widget](https://getauroracanada.ca/partners.html)
+- [Privacy](https://getauroracanada.ca/privacy.html)
+- Data: NOAA Space Weather Prediction Center; Environment and Climate Change Canada. Not affiliated with either.
