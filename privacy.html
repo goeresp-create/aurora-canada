@@ -112,6 +112,7 @@ two.parentNode.insertBefore(twenty, two);
   
   <script src="brand.js" defer></script>
   <script>(function(){try{var q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem('ac.notrack','1');if(/[?&]notrack=0/.test(q))localStorage.removeItem('ac.notrack');if(localStorage.getItem('ac.notrack'))return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon',"{\"token\":\"5538c8b899a94ded81f6aff270d10872\"}");document.body.appendChild(s)})();</script>
+  <script>(function(){try{var q=location.search;if(/[?&](src=gads|gclid=)/.test(q))sessionStorage.setItem('ac.src','gads');if(sessionStorage.getItem('ac.src')!=='gads')return;var ct="https://apps.apple.com/app/apple-store/id6839020976?pt=129867946&ct=gads-search&mt=8";document.querySelectorAll('a[href^="https://apps.apple.com/"]').forEach(function(a){a.href=ct});document.querySelectorAll('a[href*="from=web"]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('from','gads');a.href=u.toString()})}catch(e){}})();</script>
 
 </body>
 </html>

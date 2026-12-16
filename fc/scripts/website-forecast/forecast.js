@@ -656,5 +656,6 @@ document.querySelectorAll('[data-fc="place"]').forEach((root) => {
     const cards = h('div', 'fc-cards fc-cards-one');
     cards.append(card(p, () => undefined));
     root.replaceChildren(cards, det);
-    detail(det, { ...p, page: undefined });
+    const { page: _page, ...withoutPage } = p;
+    detail(det, withoutPage);
 });
