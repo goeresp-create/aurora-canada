@@ -1,6 +1,6 @@
 # Aurora Canada
 
-> Northern lights forecasts for Canada. Aurora Canada is an iPhone app and website that gives one plain answer for
+> Northern lights forecasts for Canada. Aurora Canada is an iPhone and Android app and website that gives one plain answer for
 > tonight's sky: is it worth going outside to see the aurora? It combines NOAA aurora activity with Environment and
 > Climate Change Canada cloud forecasts, darkness and moonlight for your location, and says the reason in a few words.
 > It never gives a made-up percentage: the aurora can't be timed precisely. No account is needed. Made in Canada.
@@ -43,6 +43,7 @@
 
 ## About
 - [App Store](https://apps.apple.com/app/id6839020976)
+- [Google Play](https://play.google.com/store/apps/details?id=ca.auroracanada.app)
 - [Press kit](https://getauroracanada.ca/press.html)
 - [Partners and embeddable widget](https://getauroracanada.ca/partners.html)
 - [Privacy](https://getauroracanada.ca/privacy.html)
